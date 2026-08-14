@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "こころのきろく",
+    "slug": "stress-care-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#F7F5EF"
+    },
+    "android": {
+      "package": "com.ishikawamasahito.stresskiroku",
+      "adaptiveIcon": {
+        "backgroundColor": "#F7F5EF"
+      }
+    },
+    "platforms": ["android"]
+  }
+}
