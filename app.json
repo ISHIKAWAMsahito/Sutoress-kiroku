@@ -15,6 +15,13 @@
         "backgroundColor": "#F7F5EF"
       }
     },
-    "platforms": ["android"]
+    "platforms": [
+      "android"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "e1d6a8e5-a037-4178-aa10-880646ab01c2"
+      }
+    }
   }
 }
