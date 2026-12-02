@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, FlatList, Pressable, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Trash2 } from 'lucide-react-native';
+import { useTranslation } from 'react-i18next';
 import { useRecords } from '@/hooks/useRecords';
 import { colors, getLevelMeta, radius, spacing } from '@/theme';
 import { StressRecord } from '@/types';
@@ -16,6 +17,7 @@ const RecordRow: React.FC<{ record: StressRecord; onDelete: () => void }> = ({
   record,
   onDelete,
 }) => {
+  const { t } = useTranslation();
   const meta = getLevelMeta(record.level);
 
   const confirmDelete = () => {
@@ -30,7 +32,7 @@ const RecordRow: React.FC<{ record: StressRecord; onDelete: () => void }> = ({
       <Text style={styles.rowEmoji}>{meta.emoji}</Text>
       <View style={styles.rowBody}>
         <Text style={[styles.rowLevel, { color: meta.darkColor }]}>
-          {formatDisplayDate(record.date)} ・ Lv.{meta.level} {meta.label}
+          {formatDisplayDate(record.date)} ・ Lv.{meta.level} {t(`levels.${meta.level}.label`)}
         </Text>
         {!!record.memo && <Text style={styles.rowMemo}>{record.memo}</Text>}
       </View>

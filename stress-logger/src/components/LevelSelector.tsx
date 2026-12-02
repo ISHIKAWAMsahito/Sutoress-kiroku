@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { StressLevel } from '@/types';
 import { STRESS_LEVELS, colors, radius, spacing } from '@/theme';
 
@@ -9,6 +10,8 @@ interface Props {
 }
 
 export const LevelSelector: React.FC<Props> = ({ selected, onSelect }) => {
+  const { t } = useTranslation();
+
   return (
     <View style={styles.container}>
       {STRESS_LEVELS.map((meta) => {
@@ -30,9 +33,9 @@ export const LevelSelector: React.FC<Props> = ({ selected, onSelect }) => {
             <Text style={styles.emoji}>{meta.emoji}</Text>
             <View style={styles.textCol}>
               <Text style={[styles.label, { color: meta.darkColor }]}>
-                Lv.{meta.level} {meta.label}
+                Lv.{meta.level} {t(`levels.${meta.level}.label`)}
               </Text>
-              <Text style={styles.description}>{meta.description}</Text>
+              <Text style={styles.description}>{t(`levels.${meta.level}.desc`)}</Text>
             </View>
           </Pressable>
         );

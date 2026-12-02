@@ -12,8 +12,6 @@ export interface StressRecord {
 export interface StressLevelMeta {
   level: StressLevel;
   emoji: string;
-  label: string;
-  description: string;
   color: string; // background
   darkColor: string; // accent / text on light
 }

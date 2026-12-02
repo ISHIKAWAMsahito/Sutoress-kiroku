@@ -1,0 +1,64 @@
+{
+  "tab": {
+    "record": "きょうの記録",
+    "calendar": "カレンダー",
+    "report": "レポート"
+  },
+  "tabs": {
+    "record": "きょうの記録",
+    "calendar": "カレンダー",
+    "stats": "レポート"
+  },
+  "record": {
+    "title": "今日のストレス度",
+    "subtitle": "今の正直な気持ちをタップしてください",
+    "memoLabel": "一言メモ（任意）",
+    "memoPlaceholder": "今日あったこと、感じたことを自由に...",
+    "saveButton": "記録を保存",
+    "updateButton": "記録を更新",
+    "savedToast": "保存しました 🌿",
+    "errorTitle": "選んでください",
+    "errorSelect": "気分に近いレベルを選んでください"
+  },
+  "levels": {
+    "1": { "label": "平穏", "desc": "リラックスできている" },
+    "2": { "label": "ちょっと気になる", "desc": "軽い引っかかりがある" },
+    "3": { "label": "モヤモヤ", "desc": "疲れ気味・すっきりしない" },
+    "4": { "label": "イライラ", "desc": "負荷が大きい" },
+    "5": { "label": "限界", "desc": "キャパオーバー" }
+  },
+  "calendar": {
+    "subtitle": "毎日のストレス傾向の振り返り",
+    "monthTitle": "{{year}}年 {{month}}月",
+    "weekdays": ["日", "月", "火", "水", "木", "金", "土"],
+    "recordFor": "{{date}} の記録",
+    "editTitle": "{{date}} の記録を編集",
+    "selectLevel": "ストレス度を選ぶ",
+    "levelLine": "{{emoji}} レベル {{level}}: {{label}}",
+    "noRecord": "この日の記録はありません",
+    "noMemo": "メモはありません",
+    "edit": "編集する",
+    "add": "記録を追加",
+    "cancel": "キャンセル",
+    "save": "保存する",
+    "memoPlaceholder": "メモを入力..."
+  },
+  "report": {
+    "title": "ふりかえり",
+    "subtitle": "記録の推移と傾向を見てみましょう",
+    "range7": "直近7日",
+    "range30": "直近30日",
+    "empty": "データがまだありません。記録が増えるとここにグラフが表示されます。",
+    "trendTitle": "ストレス度の推移",
+    "summaryTitle": "レベル別の内訳",
+    "avgLabel": "平均ストレス度",
+    "avgValue": "{{value}} / 5.0",
+    "avgMeta": "直近{{range}}日間・{{count}}件の記録",
+    "noPeriodData": "この期間の記録がありません",
+    "feedback0": "まずは日々の記録を始めましょう！",
+    "feedback1": "🌿 素晴らしい状態です。穏やかに過ごせていますね。",
+    "feedback2": "☁️ 標準的なレベルです。無理せず休みましょう。",
+    "feedback3": "⚡ ストレスが溜まっています。睡眠を優先してください。",
+    "feedback4": "💥 かなり負担がかかっています。休息を取ってください。"
+  }
+}

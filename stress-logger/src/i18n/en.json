@@ -1,0 +1,64 @@
+{
+  "tab": {
+    "record": "Record",
+    "calendar": "Calendar",
+    "report": "Report"
+  },
+  "tabs": {
+    "record": "Daily Log",
+    "calendar": "Calendar",
+    "stats": "Reports"
+  },
+  "record": {
+    "title": "How is your stress level today?",
+    "subtitle": "Tap how you honestly feel right now",
+    "memoLabel": "Short note (Optional)",
+    "memoPlaceholder": "Add a note...",
+    "saveButton": "Save Record",
+    "updateButton": "Update Record",
+    "savedToast": "Stress level recorded successfully! 🌿",
+    "errorTitle": "Please select",
+    "errorSelect": "Please select a stress level"
+  },
+  "levels": {
+    "1": { "label": "Calm", "desc": "Feeling relaxed" },
+    "2": { "label": "A little uneasy", "desc": "Something's slightly on your mind" },
+    "3": { "label": "Foggy", "desc": "Tired and not quite clear" },
+    "4": { "label": "Irritated", "desc": "The load feels heavy" },
+    "5": { "label": "Overwhelmed", "desc": "Over capacity" }
+  },
+  "calendar": {
+    "subtitle": "Review daily stress trends",
+    "monthTitle": "{{monthName}} {{year}}",
+    "weekdays": ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    "recordFor": "Record for {{date}}",
+    "editTitle": "Edit record for {{date}}",
+    "selectLevel": "Choose a stress level",
+    "levelLine": "{{emoji}} Level {{level}}: {{label}}",
+    "noRecord": "No record for this day",
+    "noMemo": "No memo written",
+    "edit": "Edit",
+    "add": "Add Record",
+    "cancel": "Cancel",
+    "save": "Save",
+    "memoPlaceholder": "Write a note..."
+  },
+  "report": {
+    "title": "Review",
+    "subtitle": "See how your records change over time",
+    "range7": "Past 7 days",
+    "range30": "Past 30 days",
+    "empty": "No data yet. Charts will appear here as you add more records.",
+    "trendTitle": "Stress level over time",
+    "summaryTitle": "Breakdown by level",
+    "avgLabel": "Average stress level",
+    "avgValue": "{{value}} / 5.0",
+    "avgMeta": "Past {{range}} days · {{count}} records",
+    "noPeriodData": "No records in this period",
+    "feedback0": "Start recording your daily mood!",
+    "feedback1": "🌿 Great condition, calm and steady!",
+    "feedback2": "☁️ Standard level. Take it easy and rest well.",
+    "feedback3": "⚡ Stress is building up. Prioritize sleep.",
+    "feedback4": "💥 High stress load. Please take a break."
+  }
+}

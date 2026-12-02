@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "stress-logger",
+    "slug": "stress-logger",
+    "version": "1.0.3",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "versionCode": 32,
+      "package": "com.ishikawamasahito.stresskiroku",
+      "predictiveBackGestureEnabled": false,
+      "softwareKeyboardLayoutMode": "resize"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "335c400e-c230-45ec-b91c-7872cb57723f"
+      }
+    },
+    "plugins": [
+      "expo-font",
+      "expo-localization"
+    ],
+    "owner": "ishikawamasahitos-team"
+  }
+}

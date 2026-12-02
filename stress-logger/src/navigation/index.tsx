@@ -1,11 +1,15 @@
 import React from 'react';
 import { NavigationContainer, DefaultTheme } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { NotebookPen, History, BarChart3 } from 'lucide-react-native';
+// カレンダー用のアイコン（Calendar）を追加でインポートします
+import { NotebookPen, Calendar, BarChart3 } from 'lucide-react-native'; 
 import { RecordScreen } from '@/screens/RecordScreen';
-import { HistoryScreen } from '@/screens/HistoryScreen';
+// 新しく作ったカレンダー画面をインポートします
+import { CalendarScreen } from '@/screens/CalendarScreen'; 
 import { StatsScreen } from '@/screens/StatsScreen';
 import { colors } from '@/theme';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTranslation } from 'react-i18next';
 
 const Tab = createBottomTabNavigator();
 
@@ -21,6 +25,10 @@ const navTheme = {
 };
 
 export const RootNavigator: React.FC = () => {
+  // ↓ ② セーフエリアのインセット値を取得
+  const insets = useSafeAreaInsets();
+  const { t } = useTranslation();
+
   return (
     <NavigationContainer theme={navTheme}>
       <Tab.Navigator
@@ -31,8 +39,9 @@ export const RootNavigator: React.FC = () => {
           tabBarStyle: {
             backgroundColor: colors.surface,
             borderTopColor: colors.border,
-            height: 64,
-            paddingBottom: 10,
+            // ↓ ③ 元の固定値に `insets.bottom` を加算する
+            height: 64 + insets.bottom,
+            paddingBottom: 10 + insets.bottom,
             paddingTop: 8,
           },
           tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
@@ -42,23 +51,24 @@ export const RootNavigator: React.FC = () => {
           name="Record"
           component={RecordScreen}
           options={{
-            title: '記録する',
+            title: t('tabs.record', 'きょうの記録'),
             tabBarIcon: ({ color, size }) => <NotebookPen color={color} size={size} />,
           }}
         />
+        {/* 元の HistoryScreen（一覧）を CalendarScreen（カレンダー）に置き換え */}
         <Tab.Screen
-          name="History"
-          component={HistoryScreen}
+          name="Calendar"
+          component={CalendarScreen} 
           options={{
-            title: '一覧',
-            tabBarIcon: ({ color, size }) => <History color={color} size={size} />,
+            title: t('tabs.calendar', 'カレンダー'),
+            tabBarIcon: ({ color, size }) => <Calendar color={color} size={size} />,
           }}
         />
         <Tab.Screen
           name="Stats"
           component={StatsScreen}
           options={{
-            title: 'ふりかえり',
+            title: t('tabs.stats', 'レポート'),
             tabBarIcon: ({ color, size }) => <BarChart3 color={color} size={size} />,
           }}
         />

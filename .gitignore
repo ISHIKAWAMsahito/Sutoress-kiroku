@@ -1,0 +1,16 @@
+# Build & Store artifacts
+*.aab
+*.apk
+*.zip
+*.jks
+*.keystore
+*keystore*
+
+# IDE & Expo
+.idea/
+.expo/
+node_modules/
+
+# Local media assets
+画像/
+修正後のアプリ画像や動画/

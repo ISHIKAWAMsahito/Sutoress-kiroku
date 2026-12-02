@@ -1,6 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useCallback } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useFocusEffect } from '@react-navigation/native';
+import { useTranslation } from 'react-i18next';
 import { useRecords } from '@/hooks/useRecords';
 import { StressBarChart } from '@/components/StressBarChart';
 import { LevelDistribution } from '@/components/LevelDistribution';
@@ -8,14 +10,29 @@ import { colors, getLevelMeta, radius, spacing } from '@/theme';
 
 type RangeOption = 7 | 30;
 
-export const StatsScreen: React.FC = () => {
-  const { records, loading } = useRecords();
+const getLocalDateString = (date: Date): string => {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+};
+
+export const StatsScreen: React.FC<{ userId?: string }> = ({ userId = 'default' }) => {
+  const { t } = useTranslation();
+  const { records, loading, refreshRecords } = useRecords(userId);
   const [range, setRange] = useState<RangeOption>(7);
+
+  // 画面にフォーカスが当たるたびに最新データを再取得
+  useFocusEffect(
+    useCallback(() => {
+      refreshRecords();
+    }, [refreshRecords])
+  );
 
   const rangedRecords = useMemo(() => {
     const cutoff = new Date();
     cutoff.setDate(cutoff.getDate() - (range - 1));
-    const cutoffStr = cutoff.toISOString().slice(0, 10);
+    const cutoffStr = getLocalDateString(cutoff);
     return records.filter((r) => r.date >= cutoffStr);
   }, [records, range]);
 
@@ -30,8 +47,8 @@ export const StatsScreen: React.FC = () => {
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
-        <Text style={styles.title}>ふりかえり</Text>
-        <Text style={styles.subtitle}>記録の推移と傾向を見てみましょう</Text>
+        <Text style={styles.title}>{t('report.title')}</Text>
+        <Text style={styles.subtitle}>{t('report.subtitle')}</Text>
 
         <View style={styles.rangeToggle}>
           {[7, 30].map((r) => (
@@ -49,7 +66,7 @@ export const StatsScreen: React.FC = () => {
                   range === r && styles.rangeButtonTextActive,
                 ]}
               >
-                直近{r}日
+                {t(r === 7 ? 'report.range7' : 'report.range30')}
               </Text>
             </Pressable>
           ))}
@@ -57,40 +74,36 @@ export const StatsScreen: React.FC = () => {
 
         {!loading && records.length === 0 ? (
           <View style={styles.empty}>
-            <Text style={styles.emptyText}>
-              データがまだありません。{'\n'}記録が増えるとここにグラフが表示されます。
-            </Text>
+            <Text style={styles.emptyText}>{t('report.empty')}</Text>
           </View>
         ) : (
           <>
             <View style={styles.card}>
-              <Text style={styles.cardTitle}>ストレス度の推移</Text>
-              <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-                <StressBarChart records={rangedRecords} days={range} />
-              </ScrollView>
+              <Text style={styles.cardTitle}>{t('report.trendTitle')}</Text>
+              <StressBarChart records={rangedRecords} days={range} />
             </View>
 
             <View style={styles.card}>
-              <Text style={styles.cardTitle}>平均ストレス度</Text>
+              <Text style={styles.cardTitle}>{t('report.avgLabel')}</Text>
               {average && averageMeta ? (
                 <View style={styles.avgRow}>
                   <Text style={styles.avgEmoji}>{averageMeta.emoji}</Text>
                   <View>
                     <Text style={[styles.avgValue, { color: averageMeta.darkColor }]}>
-                      {average.toFixed(1)} / 5.0
+                      {t('report.avgValue', { value: average.toFixed(1) })}
                     </Text>
                     <Text style={styles.avgLabel}>
-                      直近{range}日間・{rangedRecords.length}件の記録
+                      {t('report.avgMeta', { range, count: rangedRecords.length })}
                     </Text>
                   </View>
                 </View>
               ) : (
-                <Text style={styles.emptyText}>この期間の記録がありません</Text>
+                <Text style={styles.emptyText}>{t('report.noPeriodData')}</Text>
               )}
             </View>
 
             <View style={styles.card}>
-              <Text style={styles.cardTitle}>レベル別の内訳</Text>
+              <Text style={styles.cardTitle}>{t('report.summaryTitle')}</Text>
               <LevelDistribution records={rangedRecords} />
             </View>
           </>

@@ -1,5 +1,5 @@
-import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, StyleSheet, LayoutChangeEvent } from 'react-native';
 import Svg, { Rect, Line, Text as SvgText } from 'react-native-svg';
 import { StressRecord } from '@/types';
 import { colors, getLevelMeta, spacing } from '@/theme';
@@ -11,8 +11,18 @@ interface Props {
 
 const CHART_HEIGHT = 160;
 const MAX_LEVEL = 5;
+const DEFAULT_WIDTH = 300;
 
 export const StressBarChart: React.FC<Props> = ({ records, days }) => {
+  const [containerWidth, setContainerWidth] = useState<number>(DEFAULT_WIDTH);
+
+  const handleLayout = (e: LayoutChangeEvent) => {
+    const width = e.nativeEvent.layout.width;
+    if (width > 0) {
+      setContainerWidth(width);
+    }
+  };
+
   // 直近N日分の日付配列を作る（データがない日は空バー）
   const today = new Date();
   const dateList: string[] = [];
@@ -26,12 +36,14 @@ export const StressBarChart: React.FC<Props> = ({ records, days }) => {
   }
 
   const recordMap = new Map(records.map((r) => [r.date, r]));
-  const barWidth = days > 14 ? 8 : 20;
-  const gap = days > 14 ? 4 : 10;
-  const chartWidth = dateList.length * (barWidth + gap);
+
+  // カード幅にぴったり収まるよう、スロット幅を動的に計算
+  const chartWidth = containerWidth;
+  const slotWidth = chartWidth / days;
+  const barWidth = Math.max(4, Math.floor(slotWidth * 0.6));
 
   return (
-    <View>
+    <View onLayout={handleLayout}>
       <Svg width={chartWidth} height={CHART_HEIGHT + 30}>
         {/* グリッドライン */}
         {[1, 2, 3, 4, 5].map((lv) => {
@@ -50,7 +62,7 @@ export const StressBarChart: React.FC<Props> = ({ records, days }) => {
         })}
         {dateList.map((date, idx) => {
           const record = recordMap.get(date);
-          const x = idx * (barWidth + gap);
+          const x = idx * slotWidth + (slotWidth - barWidth) / 2;
           if (!record) {
             return (
               <Rect

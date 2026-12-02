@@ -18,40 +18,30 @@ export const STRESS_LEVELS: StressLevelMeta[] = [
   {
     level: 1,
     emoji: '🌿',
-    label: '平穏',
-    description: 'リラックスできている',
     color: '#DFF0E4', // ミントグリーン
     darkColor: '#4E9C77',
   },
   {
     level: 2,
     emoji: '☁️',
-    label: 'ちょっと気になる',
-    description: '軽い引っかかりがある',
     color: '#DCEAF5', // ペールブルー
     darkColor: '#5C8CB0',
   },
   {
     level: 3,
     emoji: '🌧️',
-    label: 'モヤモヤ',
-    description: '疲れ気味・すっきりしない',
     color: '#FBF1D2', // ソフトイエロー
     darkColor: '#C7A02E',
   },
   {
     level: 4,
     emoji: '⚡',
-    label: 'イライラ',
-    description: '負荷が大きい',
     color: '#FBE1CC', // ペールオレンジ
     darkColor: '#D07B34',
   },
   {
     level: 5,
     emoji: '💥',
-    label: '限界',
-    description: 'キャパオーバー',
     color: '#F6D9D6', // サーモンピンク
     darkColor: '#C4574C',
   },
